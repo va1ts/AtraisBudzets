@@ -2,7 +2,7 @@
 
 Personīgo finanšu uzskaites lietotne ar grafisko saskarni, kas ļauj ātri pievienot izdevumus un redzēt, cik naudas vēl atlicis.
 
-> **Statuss:** izstrādē. Projekta pamats un Qt logs ir izveidoti, funkcionalitāte tiek pievienota pakāpeniski.
+> **Statuss:** izstrādē. Izveidota klase `Transaction`, nākamie soļi ir `FileManager` un grafiskā saskarne.
 
 ## Tehnoloģijas
 
@@ -21,6 +21,16 @@ cmake -- build build
 ```
 
 Pēc tam palaid izveidoto programmu mapē `build`.
+
+## Izstrādes progress
+
+- [x] Projekta struktūra un būvēšanas konfigurācija (CMake, Qt 6)
+- [] Darījumu loģika
+- [] Budžeta loģika
+- [] Kategoriju loģika
+- [] Datu saglabāšana un ielāde
+- [] Grafiskā saskarne
+- [] Testēšana
 
 ## Projekta struktūra
 
