@@ -3,3 +3,9 @@ using namespace std;
 
 Transaction::Transaction(const string& Id, double Amount, const string& Date, bool Expense, const string& Category, const string& Description)
     : Id(Id), Amount(Amount), Date(Date), Expense(Expense), Category(Category), Description(Description) {}
+    string Transaction::getId() const { return Id; }
+    double Transaction::getAmount() const { return Amount; }
+    string Transaction::getDate() const { return Date; }
+    bool Transaction::getExpense() const { return Expense; }
+    string Transaction::getCategory() const { return Category; }
+    string Transaction::getDescription() const { return Description; }
