@@ -19,5 +19,6 @@ public:
     string getCategory() const;
     string getDescription() const;
     string toLine() const;
+    static Transaction fromLine(const string& line);
 
 };
