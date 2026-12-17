@@ -18,5 +18,6 @@ public:
     bool getExpense() const;
     string getCategory() const;
     string getDescription() const;
+    string toLine() const;
 
 };

@@ -9,3 +9,6 @@ Transaction::Transaction(const string& Id, double Amount, const string& Date, bo
     bool Transaction::getExpense() const { return Expense; }
     string Transaction::getCategory() const { return Category; }
     string Transaction::getDescription() const { return Description; }
+    string Transaction::toLine() const {
+        return Id + ";" + to_string(Amount) + ";" + Date + ";" + (Expense ? "1" : "0") + ";" + Category + ";" + Description;
+    }
