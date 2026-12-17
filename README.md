@@ -26,6 +26,11 @@ Pēc tam palaid izveidoto programmu mapē `build`.
 .\build\AtraisBudzets.exe
 ```
 
+```
+mingw32-make run
+mingw32-make test
+```
+
 ## Izstrādes progress
 
 - [x] Projekta struktūra un būvēšanas konfigurācija (CMake, Qt 6)
@@ -52,6 +57,7 @@ Pēc tam palaid izveidoto programmu mapē `build`.
 
 MI rīks CLaude tika izmantots kā mācību un konsultāciju palīgs:
 - Qt 6 un CMake sākotnējai uzstādīšanai (kompilatora izvēle, `CMakeLists.txt` pamats, Qt loga šablons);
+- Makefile uzstādīšana.
 - Git commit konvenciju un README struktūras ieteikumi.
 - autora uzrakstīto klašu pārskatīšana: Claude norādīja un kļūdām, labojumus veica autors. 
 - jēdzienu skaidrojumi ar piemēriem uz citām klasēm: iekapsulēšana, atsauces (`const &`), darbs ar failiem, `try/catch`;
