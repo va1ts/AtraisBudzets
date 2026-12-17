@@ -2,6 +2,8 @@
 #include <string>
 #include <stdexcept>
 #include "Transaction.h"
+#include "Budget.h"
+#include <cmath>
 using namespace std;
 
 int failed = 0;
@@ -21,6 +23,7 @@ void testTransactionGetters() {
     check(t.getAmount() == 4.5, "getAmount returns given amount");
     check(t.getExpense() == true, "getExpense returns given type");
 }
+
 void testFromLineEmpty() {
     bool threw = false;
     try {
@@ -30,6 +33,7 @@ void testFromLineEmpty() {
     }
     check(threw, "fromLine throws on empty line");
 }
+
 void testFromLineBadAmount() {
     bool threw = false;
     try {
@@ -40,10 +44,36 @@ void testFromLineBadAmount() {
     check(threw, "fromLine throws on non-numeric amount");
 }
 
+void testBudgetEmpty() {
+    Budget budget("out/test_data.txt");
+    check(abs(budget.getBalance()) < 0.001, "empty budget has zero balance");
+}
+
+void testBudget() {
+    Budget budget("out/test_data.txt");
+    budget.addTransaction(Transaction("1", 4.5, "2026-12-17", true, "ēdiens", "kafija"));
+    check(abs(budget.getTotalIncome()) < 0.001, " No income");
+    check(abs(budget.getTotalExpenses() - 4.5) < 0.001, "expense total is 4.5");
+    check(abs(budget.getBalance() + 4.5) < 0.001, "balance is minus 4.5");
+}
+void testBudgetSaveLoad() {
+    Budget first("out/test_data.txt");
+    first.addTransaction(Transaction("1", 4.5, "2026-12-17", true, "ediens", "kafija"));
+    first.addTransaction(Transaction("2", 100.0, "2026-12-17", false, "alga", "premija"));
+    first.saveTransactions();
+
+    Budget second("out/test_data.txt");
+    second.loadTransactions();
+
+    check(second.getTransactions().size() == 2, "two transactions loaded");
+    check(abs(second.getBalance() - 95.5) < 0.001, "balance is 95.5");
+}
 int main() {
     testTransactionGetters();
     testFromLineEmpty();
     testFromLineBadAmount();
+    testBudget();
+    testBudgetSaveLoad();
     cout << failed << " tests failed\n";
     return failed;
 }
