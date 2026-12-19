@@ -11,6 +11,7 @@ private:
     string Category;
     string Description;
 public:
+    virtual ~Transaction() = default;
     Transaction(const string& Id, double Amount, const string& Date, bool Expense, const string& Category, const string& Description);
     string getId() const;
     double getAmount() const;

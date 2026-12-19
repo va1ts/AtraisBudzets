@@ -3,6 +3,8 @@
 #include <stdexcept>
 #include "Transaction.h"
 #include "Budget.h"
+#include "Income.h"
+#include "Expense.h"
 #include <cmath>
 using namespace std;
 
@@ -68,12 +70,19 @@ void testBudgetSaveLoad() {
     check(second.getTransactions().size() == 2, "two transactions loaded");
     check(abs(second.getBalance() - 95.5) < 0.001, "balance is 95.5");
 }
+void testIncomeExpense() {
+    Expense expense("1", 4.5, "2026-12-17", "ēdiens", "kafija");
+    Income income("2", 100.0, "2026-12-17", "alga", "premija");
+    check(income.getExpense() == false, "Income is not an expense");
+    check(expense.getExpense() == true, "Expense is an expense");
+}
 int main() {
     testTransactionGetters();
     testFromLineEmpty();
     testFromLineBadAmount();
     testBudget();
     testBudgetSaveLoad();
+    testIncomeExpense();
     cout << failed << " tests failed\n";
     return failed;
 }

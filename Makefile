@@ -16,7 +16,7 @@ SRC      = $(wildcard src/*.cpp)
 OBJ      = $(patsubst src/%.cpp,$(OUT)/%.o,$(SRC))
 -include $(OBJ:.o=.d)
 # Klases bez Qt, ko izmanto testi
-CORE_SRC = src/Transaction.cpp src/Budget.cpp src/FileManager.cpp
+CORE_SRC = src/Transaction.cpp src/Budget.cpp src/FileManager.cpp src/Income.cpp src/Expense.cpp
 
 .PHONY: all run test clean rebuild help
 
