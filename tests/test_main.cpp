@@ -76,6 +76,14 @@ void testIncomeExpense() {
     check(income.getExpense() == false, "Income is not an expense");
     check(expense.getExpense() == true, "Expense is an expense");
 }
+void testSignedAmount() {
+    Expense expense("1", 4.5, "2026-12-17", "ēdiens", "kafija");
+    Income income("2", 100.0, "2026-12-17", "alga", "premija");
+    const Transaction& t = expense;
+    const Transaction& u = income;
+    check(abs(t.getSignedAmount() - (-4.5)) < 0.001, "Expense signed amount is negative");
+    check(abs(u.getSignedAmount() - 100.0) < 0.001, "Income signed amount is positive");
+}
 int main() {
     testTransactionGetters();
     testFromLineEmpty();
@@ -83,6 +91,7 @@ int main() {
     testBudget();
     testBudgetSaveLoad();
     testIncomeExpense();
+    testSignedAmount();
     cout << failed << " tests failed\n";
     return failed;
 }

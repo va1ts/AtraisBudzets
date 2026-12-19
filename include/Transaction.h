@@ -21,5 +21,6 @@ public:
     string getDescription() const;
     string toLine() const;
     static Transaction fromLine(const string& line);
+    virtual double getSignedAmount() const;
 
 };

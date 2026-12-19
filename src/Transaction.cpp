@@ -30,3 +30,5 @@ Transaction::Transaction(const string& Id, double Amount, const string& Date, bo
         bool Expense = (ExpenseStr == "1");
         return Transaction(Id, Amount, Date, Expense, Category, Description);
     }
+double Transaction::getSignedAmount() const { return Amount; }
+
