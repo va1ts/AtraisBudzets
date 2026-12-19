@@ -1,8 +1,8 @@
 # AtraisBudzets: Windows, MSYS2 UCRT64, Qt 6
 CXX      = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -g
+CXXFLAGS = -std=c++17 -Wall -Wextra -g -MMD -MP
 
-# Qt rīki un bibliotēkas (pielāgo ceļus, ja vajag)
+# Qt rīki un bibliotēkas
 QT_BIN   = C:/msys64/ucrt64/share/qt6/bin
 QT_INC   = C:/msys64/ucrt64/include/qt6
 QT_FLAGS = -I$(QT_INC) -I$(QT_INC)/QtCore -I$(QT_INC)/QtGui -I$(QT_INC)/QtWidgets
@@ -14,6 +14,7 @@ TEST_BIN = $(OUT)/tests.exe
 
 SRC      = $(wildcard src/*.cpp)
 OBJ      = $(patsubst src/%.cpp,$(OUT)/%.o,$(SRC))
+-include $(OBJ:.o=.d)
 # Klases bez Qt, ko izmanto testi
 CORE_SRC = src/Transaction.cpp src/Budget.cpp src/FileManager.cpp
 
