@@ -6,6 +6,7 @@
 #include "Income.h"
 #include "Expense.h"
 #include <cmath>
+#include <memory>
 using namespace std;
 
 int failed = 0;
@@ -14,7 +15,7 @@ void check(bool condition, const string& name) {
     if (condition) {
         cout << "OK " << name << "\n";
     } else {
-        cout << "FAIL" << name << "\n";
+        cout << "FAIL " << name << "\n";
         failed++;
     }
 }
@@ -53,15 +54,15 @@ void testBudgetEmpty() {
 
 void testBudget() {
     Budget budget("out/test_data.txt");
-    budget.addTransaction(Transaction("1", 4.5, "2026-12-17", true, "ēdiens", "kafija"));
+    budget.addTransaction(make_unique<Expense>("1", 4.5, "2026-12-17", "ēdiens", "kafija"));
     check(abs(budget.getTotalIncome()) < 0.001, " No income");
     check(abs(budget.getTotalExpenses() - 4.5) < 0.001, "expense total is 4.5");
     check(abs(budget.getBalance() + 4.5) < 0.001, "balance is minus 4.5");
 }
 void testBudgetSaveLoad() {
     Budget first("out/test_data.txt");
-    first.addTransaction(Transaction("1", 4.5, "2026-12-17", true, "ediens", "kafija"));
-    first.addTransaction(Transaction("2", 100.0, "2026-12-17", false, "alga", "premija"));
+    first.addTransaction(make_unique<Expense>("1", 4.5, "2026-12-17", "ediens", "kafija"));
+    first.addTransaction(make_unique<Income>("2", 100.0, "2026-12-17", "alga", "premija"));
     first.saveTransactions();
 
     Budget second("out/test_data.txt");
@@ -89,6 +90,7 @@ int main() {
     testFromLineEmpty();
     testFromLineBadAmount();
     testBudget();
+    testBudgetEmpty();
     testBudgetSaveLoad();
     testIncomeExpense();
     testSignedAmount();

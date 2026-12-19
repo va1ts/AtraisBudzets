@@ -2,6 +2,9 @@
 #include "ui_MainWindow.h"
 #include <QMessageBox>
 #include <stdexcept>
+#include <memory>
+#include "Expense.h"
+#include "Income.h"
 using namespace std;
 
 MainWindow::MainWindow(QWidget *parent)
@@ -26,8 +29,14 @@ void MainWindow::onAddClicked() {
                 throw invalid_argument("Lauks ir tukšs vai satur simbolu ;");
             }
         }
-        Transaction transaction(to_string(budget.getTransactions().size() + 1), amount, date, isExpense, category, description);
-        budget.addTransaction(transaction);
+        string id = to_string(budget.getTransactions().size() + 1);
+        unique_ptr<Transaction> transaction;
+        if (isExpense) {
+            transaction = make_unique<Expense>(id, amount, date, category, description);
+        } else {
+            transaction = make_unique<Income>(id, amount, date, category, description);
+        }
+        budget.addTransaction(std::move(transaction));
         budget.saveTransactions();
         ui->amountEdit->clear();
         ui->dateEdit->clear();
@@ -41,7 +50,7 @@ void MainWindow::onAddClicked() {
 void MainWindow::refreshView() {
     ui->transactionList->clear();
     for (const auto& transaction : budget.getTransactions()) {
-        ui->transactionList->addItem(QString::fromStdString(transaction.toLine()));
+        ui->transactionList->addItem(QString::fromStdString(transaction->toLine()));
     }
     ui->balanceLabel->setText("Atlikums: " + QString::number(budget.getBalance(), 'f', 2));
 }
