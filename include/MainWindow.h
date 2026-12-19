@@ -1,5 +1,6 @@
 #pragma once
 #include <QMainWindow>
+#include "Budget.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -10,7 +11,11 @@ class MainWindow : public QMainWindow {
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+private slots:
+    void onAddClicked();
 
 private:
     Ui::MainWindow *ui;
+    Budget budget;
+    void refreshView();
 };
